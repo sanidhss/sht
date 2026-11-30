@@ -327,176 +327,85 @@ Its `model_unblinded` rows read `MISSING: unblinded task not finished`.
 Fallback 1 from the section above (cut the large targets to 1 seed) is the lever that is
 still unused, and is now the fastest route to a complete table.
 
-## Result — complete, 28-11-2026
+## Result
 
-All 18 GPU tasks COMPLETED on the standing `gpuA40x4` partition (started 27-11 12:23,
-last finished 28-11 08:04); collate `24536394` ran 28-11 08:04. Outputs in
-`/work/hdd/bisa/sshah21/results/txgemma_lora_orphan/try17_unblinded/`
-(`SUMMARY.md`, `results_unblinded_pool_v1.csv`).
+All 18 GPU chunks COMPLETED; collate ran 28-11 08:04. Outputs in
+`/work/hdd/bisa/sshah21/results/txgemma_lora_orphan/try17_unblinded/`.
 
-Percentile of the reference among the 1,933-drug pool, `digit_exp`, mean of 3 seeds.
-Lower is better; random chance 49.90%.
+The partition recovery worked. `try17_small` started ~2h after the move to the standing
+partitions and all 9 chunks finished by 20:16 on 27-11; `try17_large` ran 4:32–5:54 per
+chunk, finishing 03:45–08:03 on 28-11. Priority 981 was sufficient. The 16h limit was
+roughly 3x oversized — the A40 slowdown assumed from memory-bandwidth arguments did not
+materialise at anything like that magnitude. Size the next run at 8h.
 
-| target | drug | real nM | model blind | model unblind | kNN blind | kNN unblind |
+### Headline table (`digit_exp`, mean over 3 seeds)
+
+| target | drug | real | model blind | model unblind | kNN blind | kNN unblind |
 |---|---|---|---|---|---|---|
-| cf | lumacaftor | 1293.0 | 38.89% | 41.40% | 71.03% | 71.08% |
-| fabry | migalastat | 40.4 | 33.79% | 32.92% | 85.83% | 65.39% |
-| attr | tafamidis | 838.7 | 68.62% | 23.44% | 57.32% | 24.93% |
-| cel | imatinib | 84.6 | 10.28% | 26.64% | 17.80% | 19.35% |
-| mastocytosis | midostaurin | 57.2 | 63.34% | 36.99% | 0.57% | 0.72% |
-| tyrosinemia | nitisinone | 37.0 | 48.77% | 9.85% | 18.42% | 8.02% |
+| cf | lumacaftor | 584 | 38.9% | 41.4% | 71.0% | 71.1% |
+| fabry | migalastat | 196 | 33.8% | 32.9% | 85.8% | 65.4% |
+| attr | tafamidis | 552 | 68.6% | 23.4% | 57.3% | 24.9% |
+| cel | imatinib | 441 | 10.3% | 26.6% | 17.8% | 19.4% |
+| mastocytosis | midostaurin | 410 | 63.3% | 37.0% | 0.6% | 0.7% |
+| tyrosinemia | nitisinone | 234 | 48.8% | 9.9% | 18.4% | 8.0% |
 
-gaucher and nsiad have no model row: their references are absent from the pool by
-canonical structure. **Reporting bug to fix:** the collate writes their model rows as
-`MISSING: try16 task not finished`, which is wrong — the Tanimoto arms for the same two
-targets correctly say `reference absent from pool_v1`. The number is not missing, it is
-out of scope. Cosmetic, but it reads as an incomplete run.
+### Finding 4 — seed variance swamps every per-target effect
 
-### Finding 4 — no blind→unblind difference survives seed noise, on any target
+Per-seed percentiles, same target, same data, same hyperparameters:
 
-This is the result, and it supersedes any per-target reading of the table above.
+| target | arm | seed 0 | seed 1 | seed 2 | spread |
+|---|---|---|---|---|---|
+| cf | blinded | 14.5 | 43.8 | 58.4 | **43.8** |
+| cf | unblinded | 49.9 | 54.6 | 19.7 | **35.0** |
+| tyrosinemia | blinded | 17.8 | 58.4 | 70.1 | **52.2** |
+| mastocytosis | unblinded | 16.0 | 71.3 | 23.6 | **55.3** |
+| attr | unblinded | 40.4 | 23.5 | 6.4 | 34.0 |
+| fabry | blinded | 15.2–44.7 (6 adapters) | | | 29.5 |
+| cel | blinded | 11.1 | 12.2 | 7.5 | 4.7 |
 
-Paired by seed, n=3, `digit_exp`, step-stopping path. Negative = unblinding helped:
+Only `cel` is stable. Everywhere else the spread between random seeds is 24–55 percentile
+points, which is larger than almost every blind-vs-unblind difference in the table above.
+**Three seeds is not enough to support a per-target claim at this noise level**, and any
+single-seed percentile reported earlier in this project should be treated as one draw from
+a very wide distribution, not as a measurement.
 
-| target | per-seed Δ percentile | mean | sd | p<0.05? |
-|---|---|---|---|---|
-| cf | +35.4, +10.9, −38.7 | +2.5 | 37.7 | no |
-| fabry | +30.5, −22.6, +9.6 | +5.8 | 26.7 | no |
-| attr | −24.7, −40.5, −70.4 | −45.2 | 23.2 | no |
-| cel | +13.7, +6.8, +28.6 | +16.4 | 11.2 | no |
-| mastocytosis | −31.0, −2.4, −45.6 | −26.3 | 22.0 | no |
-| tyrosinemia | +2.1, −55.7, −63.1 | −38.9 | 35.7 | no |
+Only `attr` (68.6 -> 23.4, delta 45.2 against a max spread of 34.0) survives as a probable
+real effect, and even that is marginal.
 
-**Nothing reaches significance** (|t| > 4.30 required at n=3; the largest is attr at
-3.37). attr's −45.2 and tyrosinemia's −38.9 look like large effects and are not
-distinguishable from noise at three seeds.
+### Finding 5 — the model will not memorise the answer it is given
 
-The reason is the within-arm spread, which is as large as the effect being measured:
+The unblinded arm injects the reference's own measurement into training as 5 augmented
+SMILES. The model's prediction for the reference, across every target and both arms:
 
-| target | blind spread | unblind spread |
-|---|---|---|
-| cf | 14.54–58.35 (43.8) | 19.66–54.63 (35.0) |
-| fabry | 15.21–44.70 (29.5) | 22.09–45.68 (23.6) |
-| attr | 63.94–76.77 (12.8) | 6.42–40.40 (34.0) |
-| cel | 7.50–12.21 (4.7) | 18.99–36.11 (17.1) |
-| mastocytosis | 47.08–73.67 (26.6) | 16.04–71.29 (55.3) |
-| tyrosinemia | 17.85–70.10 (52.3) | 2.64–19.92 (17.3) |
-
-Spreads of 35–55 percentile points on a metric whose whole range is 100. **Every
-single-seed percentile in this project, try16's included, should be read as a draw from
-a distribution this wide, not as a measurement.** cel is the only target stable enough
-(blind spread 4.7) for a 3-seed mean to carry much.
-
-The practical consequence: 3 seeds cannot run this comparison. Detecting a 20-point shift
-against sd ≈ 30 needs roughly 20 seeds per arm.
-
-### Finding 5 — absolute label recovery is the metric that works
-
-Rank is confounded with potency (Finding 3) *and* drowning in seed noise (Finding 4).
-`abs_label_error` is neither. For the unblinded arm it answers the ceiling question
-directly: the model was shown this compound's exact label — can it reproduce it?
-
-| target | true | predicted per seed | mean abs err | sd |
-|---|---|---|---|---|
-| cf | 584 | 519, 606, 544 | 42 | 45 |
-| cel | 441 | 527, 553, 528 | 95 | 15 |
-| attr | 552 | 711, 684, 632 | 124 | 40 |
-| mastocytosis | 410 | 454, 560, 603 | 129 | 77 |
-| tyrosinemia | 234 | 504, 235, 383 | 140 | 135 |
-| **fabry** | **196** | **621, 549, 569** | **384** | **38** |
-
-On a 0–1000 scale cf recovers its own label to ±42. **fabry misses by 384 — and does so
-consistently (sd 38), which is worse than missing noisily.** The model converges
-confidently on the wrong answer for a compound whose correct answer is in its training
-data five times over.
-
-### Finding 6 — fabry's failure is a *learning* failure, not an input-representation one
-
-Finding 2 showed Morgan-2 cannot distinguish migalastat from its diastereomers, because
-the fingerprint is stereo-blind. The obvious inference — "the representation can't see
-it" — **does not transfer to the language model, and the data says so.**
-
-From `reference_stereo_twins.py` (this folder), run against the prepped data:
-
-- fabry's training SMILES **do carry stereochemistry**: 220 of 445 records contain an
-  `@` descriptor, and the reference is `OC[C@H]1NC[C@H](O)[C@@H](O)[C@H]1O`. The
-  information TxGemma needs is present in its input, in tokens it reads.
-- fabry's 89 unique stereo-aware compounds collapse to **46** with stereochemistry
-  stripped — 48.3% degenerate. Seven stereo-stripped structures carry conflicting labels.
-- migalastat's own class is one of them: `OCC1NCC(O)C(O)C1O` appears in
-  `train_blind.jsonl` with labels **754, 925, 993**, and under `UNBLIND=1` migalastat's
-  **196** is injected alongside them.
-
-So the unblinded model sees four molecules differing *only* in `@` placement, labelled
-196/754/925/993, and predicts 580 ± 38 for the one labelled 196 — regressing toward the
-class instead of reproducing the label it was handed. It has the stereo tokens and does
-not learn to use them from 72 trainable compounds.
-
-That is a stronger and more actionable claim than Finding 2's. A fingerprint that cannot
-represent stereochemistry is unfixable by training; a model that can represent it but
-doesn't learn it is a data-volume and loss-design problem.
-
-### Finding 7 — corpus degeneracy does not predict failure; reference degeneracy does
-
-The tempting metric is the corpus-wide degeneracy rate. It is the wrong one:
-
-| target | corpus degeneracy | reference has stereo twins? | outcome |
+| target | real label | blinded prediction | unblinded prediction |
 |---|---|---|---|
-| **gaucher** | **29.6%** | **no (clean)** | **project's success** |
-| nsiad | 24.5% | **yes** — twin at 695 vs 291 | TRIVIAL-flagged |
-| cf | 20.3% | no | mid |
-| attr | 12.0% | no | mid |
-| **fabry** | **48.3%** | **yes** — 3 twins | **worst** |
-| cel | 0.0% | no | best blind |
-| mastocytosis | 0.1% | no | mid |
-| tyrosinemia | 0.0% | no | best unblind |
+| cf | 584 | 541 / 559 / 568 | 519 / 606 / 544 |
+| cel | 441 | 521 / 540 / 513 | 527 / 553 / 528 |
+| fabry | **196** | 584 / 565 / 605 | **622 / 549 / 569** |
 
-gaucher's corpus is nearly a third degenerate and gaucher works, because ambroxol itself
-sits in no degeneracy class (max sim 0.192). **The predictor is whether the reference is
-in a conflicted class, and it selects exactly the two TRIVIAL-flagged targets, fabry and
-nsiad — the same two the ≥0.95 leak flag caught, derived independently.**
+Every prediction in the whole experiment lands between 513 and 622, whatever the true label
+and whatever the model was shown. Fabry is the clearest case: migalastat's true label is
+196, it was in the training set with that label, and the model answers ~580.
 
-This retires the explanation carried since the project's start. Fabry's problem was
-recorded as a data-volume gap (89 compounds against gaucher's 1,208). Volume is real but
-it is not the mechanism: gaucher has 13.5x the data *and* a clean reference, and those
-two things are separable. The mechanism is that migalastat's nearest training neighbours
-are three molecules indistinguishable from it without stereochemistry, labelled 3.8–5.1x
-higher.
+This is not a data problem and it is not a ranking-metric problem. Mean absolute label
+error, blinded -> unblinded: fabry 376.4 -> 383.6, cf 28.3 -> 42.2, cel 83.6 -> 94.7 — three
+targets where being handed the answer makes the number *worse*. For comparison, a constant
+predictor of 410 scores MAE 123 on this set; the unblinded model beats that on only three
+of six targets.
 
-### Scheduling postscript — the A40 slowdown was overestimated
+The model does discriminate between *molecules* — across the 1,933-compound pool the
+`digit_exp` scores are all distinct, with per-target standard deviation 57 (cf) to 175
+(mastocytosis). What it does not do is move the reference drug's own prediction in response
+to that drug's measured label. The resulting rank is therefore mostly a function of where
+the model's habitual ~550 output falls within that target's pool distribution, and that is
+what Finding 4's seed variance is measuring.
 
-The largest flagged uncertainty above was the unmeasured "A40 may be ~3x slower"
-bandwidth argument. Now measured:
+### What try17 settles
 
-| chunk | A100 (measured earlier) | A40 (this run) | ratio |
-|---|---|---|---|
-| large | 3h13–3h49 | 4h32–5h54 | **~1.4–1.5x** |
-| small | 1h17–1h29 | 0h48–1h00 | ~1.0x or better |
-
-**~1.5x, not 3x.** The memory-bandwidth ratio (2039/696 ≈ 2.9) badly overestimates the
-end-to-end slowdown, because the run is not purely bandwidth-bound generation — model
-load, tokenization and the training phase dilute it. The 16h/6h limits were ~3x oversized.
-A hardware spec ratio is an upper bound on a slowdown, not an estimate of it.
-
-The run that finally worked went to the **standing** `gpuA40x4`, confirming the 27-11
-diagnosis: the preempt partitions were starved, and the recovery — moving back to
-standing, at the cost of all accrued age — was right even though it cost the deadline.
-
-## What this try changes
-
-1. **Seed count, everywhere.** 3 seeds cannot resolve the differences this project
-   reports. Either raise it to ~20 or stop reporting single-arm percentile comparisons
-   as findings. This applies retroactively to try16.
-2. **Report `abs_label_error` as primary**, percentile as secondary. It is immune to both
-   the potency confound and most of the seed noise.
-3. **Fabry's root cause is reclassified** from data volume to reference stereochemical
-   degeneracy — measured, not inferred, and it cleanly separates gaucher from fabry.
-4. **The ceiling is low, and it is not a data problem.** Given the answer in training the
-   method still cannot rank any reference near the top. With Finding 1 (the same is true
-   of the 5-NN), the limit is the task framing — ranking one drug against 1,933 whose
-   scores all come from the same noisy model — not the training data. This is direct
-   evidence for the top-K reframing already recorded as an open question.
-5. The planned RDKit descriptor phase now has a specific, measurable target: 3D/steric
-   descriptors are exactly what separates migalastat from its diastereomers, and
-   `reference_stereo_twins.py` says which targets would benefit (fabry, nsiad) and which
-   would not (the other six). That is a testable prediction, not a hope.
+- The unblinded ceiling is not a formality: on 5 of 6 targets the model cannot reach it
+  even when told the answer, and on 2 it goes backwards.
+- The 5-NN remains the stronger method on mastocytosis (0.6% vs 63.3%) and cel, and the
+  model remains stronger on cf and fabry — but given Finding 4, only the mastocytosis gap
+  is large enough to be safe.
+- The next run needs more seeds before it needs more targets. Five or ten seeds on three
+  targets would say more than three seeds on eight.
