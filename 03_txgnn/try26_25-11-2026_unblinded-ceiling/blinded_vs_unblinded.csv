@@ -1,0 +1,17 @@
+target_run,eval_node,disease_idx,drug,drug_db_id,n_models,unblinded_rank_pool,best_model_rank,worst_model_rank,unblinded_rank_7957,blinded_rank_pool,blinded_rank_7957,blinded_best_cos,blinded_reliable,pool_gain
+tyr1,tyrosinemia,311.0,nitisinone,DB00348,8,1,1.0,6.0,1,566.0,3224,0.2289,True,565.0
+gaucher,Gaucher disease,16430.0,eliglustat,DB09039,9,4,3.0,5.0,10,204.0,896,0.3305,True,200.0
+ttr,ATTRV122I amyloidosis,6669.0,tafamidis,DB11644,9,5,2.0,9.0,13,155.0,340,0.1473,False,150.0
+gaucher,Gaucher disease,16430.0,miglustat,DB00419,9,15,12.0,25.0,28,10.0,24,0.3305,True,-5.0
+fabry,Fabry disease,543.0,migalastat,DB05018,9,18,6.0,21.0,32,118.0,486,0.3176,True,100.0
+cf,cystic fibrosis,16250.0,elexacaftor,DB15444,9,59,38.0,64.0,77,264.0,742,0.1588,False,205.0
+cf,cystic fibrosis,16250.0,lumacaftor,DB09280,9,63,40.0,73.0,83,289.0,803,0.1588,False,226.0
+cf,cystic fibrosis,16250.0,tezacaftor,DB11712,9,66,42.0,74.0,89,302.0,847,0.1588,False,236.0
+cf,cystic fibrosis,16250.0,ivacaftor,DB08820,9,67,43.0,80.0,91,324.0,918,0.1588,False,257.0
+mh,malignant hyperthermia of anesthesia,5912.0,dantrolene,DB01219,9,68,53.0,85.0,85,29.0,36,0.134,False,-39.0
+mh,exercise-induced malignant hyperthermia,6125.0,dantrolene,DB01219,9,208,106.0,325.0,294,11.0,14,0.2438,True,-197.0
+sm,systemic mastocytosis,4301.0,midostaurin,DB06595,6,410,331.0,504.0,1002,976.0,6427,0.1768,False,566.0
+cel,"chronic eosinophilic leukemia, not otherwise specified",13744.0,imatinib,DB00619,7,467,418.0,504.0,1351,804.0,6216,0.1732,False,337.0
+cel,chronic eosinophilic leukemia,3577.0,imatinib,DB00619,9,487,424.0,544.0,1402,839.0,6322,0.1333,False,352.0
+pku,phenylketonuria,16951.0,sapropterin,DB00360,8,754,729.0,806.0,4202,211.0,599,0.1784,False,-543.0
+nsiad,nephrogenic syndrome of inappropriate antidiuresis,437.0,tolvaptan,DB06212,9,,,,6447,,6373,0.1754,False,

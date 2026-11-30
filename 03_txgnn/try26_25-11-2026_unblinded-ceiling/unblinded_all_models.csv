@@ -1,0 +1,161 @@
+model,model_holdout,eval_node,disease_idx,target_run,drug,drug_db_id,edge_in,unblinded,rank_pool,n_pool,rank_7957,n_full,percentile_pool
+fabry,"[543.0, 6521.0]",Fabry disease,543.0,fabry,migalastat,DB05018,test,False,118.0,1933,486,7957,0.061
+fabry,"[543.0, 6521.0]",Gaucher disease,16430.0,gaucher,miglustat,DB00419,train,True,22.0,1933,39,7957,0.0114
+fabry,"[543.0, 6521.0]",Gaucher disease,16430.0,gaucher,eliglustat,DB09039,train,True,3.0,1933,9,7957,0.0016
+fabry,"[543.0, 6521.0]",cystic fibrosis,16250.0,cf,ivacaftor,DB08820,train,True,80.0,1933,130,7957,0.0414
+fabry,"[543.0, 6521.0]",cystic fibrosis,16250.0,cf,lumacaftor,DB09280,train,True,73.0,1933,104,7957,0.0378
+fabry,"[543.0, 6521.0]",cystic fibrosis,16250.0,cf,tezacaftor,DB11712,train,True,74.0,1933,105,7957,0.0383
+fabry,"[543.0, 6521.0]",cystic fibrosis,16250.0,cf,elexacaftor,DB15444,train,True,63.0,1933,89,7957,0.0326
+fabry,"[543.0, 6521.0]",ATTRV122I amyloidosis,6669.0,ttr,tafamidis,DB11644,train,True,2.0,1933,5,7957,0.001
+fabry,"[543.0, 6521.0]",chronic eosinophilic leukemia,3577.0,cel,imatinib,DB00619,train,True,463.0,1933,1380,7957,0.2395
+fabry,"[543.0, 6521.0]","chronic eosinophilic leukemia, not otherwise specified",13744.0,cel,imatinib,DB00619,train,True,460.0,1933,1351,7957,0.238
+fabry,"[543.0, 6521.0]",systemic mastocytosis,4301.0,sm,midostaurin,DB06595,train,True,331.0,1933,781,7957,0.1712
+fabry,"[543.0, 6521.0]",nephrogenic syndrome of inappropriate antidiuresis,437.0,nsiad,tolvaptan,DB06212,train,True,,1933,6217,7957,
+fabry,"[543.0, 6521.0]",phenylketonuria,16951.0,pku,sapropterin,DB00360,train,True,806.0,1933,5856,7957,0.417
+fabry,"[543.0, 6521.0]",malignant hyperthermia of anesthesia,5912.0,mh,dantrolene,DB01219,train,True,64.0,1933,76,7957,0.0331
+fabry,"[543.0, 6521.0]",exercise-induced malignant hyperthermia,6125.0,mh,dantrolene,DB01219,train,True,163.0,1933,224,7957,0.0843
+fabry,"[543.0, 6521.0]",tyrosinemia,311.0,tyr1,nitisinone,DB00348,valid,False,198.0,1933,1129,7957,0.1024
+gaucher,[16430.0],Fabry disease,543.0,fabry,migalastat,DB05018,train,True,15.0,1933,29,7957,0.0078
+gaucher,[16430.0],Gaucher disease,16430.0,gaucher,miglustat,DB00419,test,False,10.0,1933,24,7957,0.0052
+gaucher,[16430.0],Gaucher disease,16430.0,gaucher,eliglustat,DB09039,test,False,204.0,1933,896,7957,0.1055
+gaucher,[16430.0],cystic fibrosis,16250.0,cf,ivacaftor,DB08820,train,True,75.0,1933,102,7957,0.0388
+gaucher,[16430.0],cystic fibrosis,16250.0,cf,lumacaftor,DB09280,train,True,68.0,1933,93,7957,0.0352
+gaucher,[16430.0],cystic fibrosis,16250.0,cf,tezacaftor,DB11712,train,True,67.0,1933,90,7957,0.0347
+gaucher,[16430.0],cystic fibrosis,16250.0,cf,elexacaftor,DB15444,train,True,59.0,1933,80,7957,0.0305
+gaucher,[16430.0],ATTRV122I amyloidosis,6669.0,ttr,tafamidis,DB11644,train,True,4.0,1933,7,7957,0.0021
+gaucher,[16430.0],chronic eosinophilic leukemia,3577.0,cel,imatinib,DB00619,train,True,544.0,1933,1532,7957,0.2814
+gaucher,[16430.0],"chronic eosinophilic leukemia, not otherwise specified",13744.0,cel,imatinib,DB00619,valid,False,633.0,1933,2514,7957,0.3275
+gaucher,[16430.0],systemic mastocytosis,4301.0,sm,midostaurin,DB06595,train,True,361.0,1933,901,7957,0.1868
+gaucher,[16430.0],nephrogenic syndrome of inappropriate antidiuresis,437.0,nsiad,tolvaptan,DB06212,train,True,,1933,6447,7957,
+gaucher,[16430.0],phenylketonuria,16951.0,pku,sapropterin,DB00360,train,True,784.0,1933,4972,7957,0.4056
+gaucher,[16430.0],malignant hyperthermia of anesthesia,5912.0,mh,dantrolene,DB01219,train,True,72.0,1933,88,7957,0.0372
+gaucher,[16430.0],exercise-induced malignant hyperthermia,6125.0,mh,dantrolene,DB01219,train,True,301.0,1933,681,7957,0.1557
+gaucher,[16430.0],tyrosinemia,311.0,tyr1,nitisinone,DB00348,train,True,6.0,1933,7,7957,0.0031
+cf,[16250.0],Fabry disease,543.0,fabry,migalastat,DB05018,train,True,6.0,1933,11,7957,0.0031
+cf,[16250.0],Gaucher disease,16430.0,gaucher,miglustat,DB00419,train,True,13.0,1933,25,7957,0.0067
+cf,[16250.0],Gaucher disease,16430.0,gaucher,eliglustat,DB09039,train,True,3.0,1933,11,7957,0.0016
+cf,[16250.0],cystic fibrosis,16250.0,cf,ivacaftor,DB08820,test,False,324.0,1933,918,7957,0.1676
+cf,[16250.0],cystic fibrosis,16250.0,cf,lumacaftor,DB09280,test,False,289.0,1933,803,7957,0.1495
+cf,[16250.0],cystic fibrosis,16250.0,cf,tezacaftor,DB11712,test,False,302.0,1933,847,7957,0.1562
+cf,[16250.0],cystic fibrosis,16250.0,cf,elexacaftor,DB15444,test,False,264.0,1933,742,7957,0.1366
+cf,[16250.0],ATTRV122I amyloidosis,6669.0,ttr,tafamidis,DB11644,train,True,2.0,1933,6,7957,0.001
+cf,[16250.0],chronic eosinophilic leukemia,3577.0,cel,imatinib,DB00619,train,True,516.0,1933,1580,7957,0.2669
+cf,[16250.0],"chronic eosinophilic leukemia, not otherwise specified",13744.0,cel,imatinib,DB00619,train,True,504.0,1933,1435,7957,0.2607
+cf,[16250.0],systemic mastocytosis,4301.0,sm,midostaurin,DB06595,valid,False,668.0,1933,2395,7957,0.3456
+cf,[16250.0],nephrogenic syndrome of inappropriate antidiuresis,437.0,nsiad,tolvaptan,DB06212,train,True,,1933,6273,7957,
+cf,[16250.0],phenylketonuria,16951.0,pku,sapropterin,DB00360,train,True,750.0,1933,3529,7957,0.388
+cf,[16250.0],malignant hyperthermia of anesthesia,5912.0,mh,dantrolene,DB01219,train,True,67.0,1933,82,7957,0.0347
+cf,[16250.0],exercise-induced malignant hyperthermia,6125.0,mh,dantrolene,DB01219,train,True,208.0,1933,294,7957,0.1076
+cf,[16250.0],tyrosinemia,311.0,tyr1,nitisinone,DB00348,train,True,1.0,1933,1,7957,0.0005
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",Fabry disease,543.0,fabry,migalastat,DB05018,train,True,18.0,1933,36,7957,0.0093
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",Gaucher disease,16430.0,gaucher,miglustat,DB00419,train,True,12.0,1933,24,7957,0.0062
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",Gaucher disease,16430.0,gaucher,eliglustat,DB09039,train,True,5.0,1933,12,7957,0.0026
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",cystic fibrosis,16250.0,cf,ivacaftor,DB08820,train,True,43.0,1933,59,7957,0.0222
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",cystic fibrosis,16250.0,cf,lumacaftor,DB09280,train,True,40.0,1933,56,7957,0.0207
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",cystic fibrosis,16250.0,cf,tezacaftor,DB11712,train,True,42.0,1933,58,7957,0.0217
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",cystic fibrosis,16250.0,cf,elexacaftor,DB15444,train,True,38.0,1933,54,7957,0.0197
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",ATTRV122I amyloidosis,6669.0,ttr,tafamidis,DB11644,test,False,155.0,1933,340,7957,0.0802
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",chronic eosinophilic leukemia,3577.0,cel,imatinib,DB00619,train,True,507.0,1933,1418,7957,0.2623
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]","chronic eosinophilic leukemia, not otherwise specified",13744.0,cel,imatinib,DB00619,valid,False,573.0,1933,2090,7957,0.2964
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",systemic mastocytosis,4301.0,sm,midostaurin,DB06595,valid,False,540.0,1933,1298,7957,0.2794
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",nephrogenic syndrome of inappropriate antidiuresis,437.0,nsiad,tolvaptan,DB06212,train,True,,1933,6490,7957,
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",phenylketonuria,16951.0,pku,sapropterin,DB00360,train,True,735.0,1933,4202,7957,0.3802
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",malignant hyperthermia of anesthesia,5912.0,mh,dantrolene,DB01219,train,True,68.0,1933,85,7957,0.0352
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",exercise-induced malignant hyperthermia,6125.0,mh,dantrolene,DB01219,train,True,232.0,1933,398,7957,0.12
+ttr,"[6669.0, 6361.0, 6665.0, 6008.0, 4803.0, 5528.0]",tyrosinemia,311.0,tyr1,nitisinone,DB00348,train,True,1.0,1933,1,7957,0.0005
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",Fabry disease,543.0,fabry,migalastat,DB05018,train,True,8.0,1933,15,7957,0.0041
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",Gaucher disease,16430.0,gaucher,miglustat,DB00419,train,True,16.0,1933,29,7957,0.0083
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",Gaucher disease,16430.0,gaucher,eliglustat,DB09039,train,True,5.0,1933,10,7957,0.0026
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",cystic fibrosis,16250.0,cf,ivacaftor,DB08820,train,True,71.0,1933,95,7957,0.0367
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",cystic fibrosis,16250.0,cf,lumacaftor,DB09280,train,True,68.0,1933,88,7957,0.0352
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",cystic fibrosis,16250.0,cf,tezacaftor,DB11712,train,True,70.0,1933,93,7957,0.0362
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",cystic fibrosis,16250.0,cf,elexacaftor,DB15444,train,True,62.0,1933,79,7957,0.0321
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",ATTRV122I amyloidosis,6669.0,ttr,tafamidis,DB11644,train,True,5.0,1933,11,7957,0.0026
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",chronic eosinophilic leukemia,3577.0,cel,imatinib,DB00619,test,False,839.0,1933,6322,7957,0.434
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]","chronic eosinophilic leukemia, not otherwise specified",13744.0,cel,imatinib,DB00619,test,False,804.0,1933,6216,7957,0.4159
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",systemic mastocytosis,4301.0,sm,midostaurin,DB06595,train,True,411.0,1933,1023,7957,0.2126
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",nephrogenic syndrome of inappropriate antidiuresis,437.0,nsiad,tolvaptan,DB06212,train,True,,1933,6450,7957,
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",phenylketonuria,16951.0,pku,sapropterin,DB00360,train,True,781.0,1933,5329,7957,0.404
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",malignant hyperthermia of anesthesia,5912.0,mh,dantrolene,DB01219,train,True,70.0,1933,86,7957,0.0362
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",exercise-induced malignant hyperthermia,6125.0,mh,dantrolene,DB01219,train,True,325.0,1933,803,7957,0.1681
+cel,"[1502.0, 3577.0, 3582.0, 13744.0]",tyrosinemia,311.0,tyr1,nitisinone,DB00348,train,True,1.0,1933,1,7957,0.0005
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",Fabry disease,543.0,fabry,migalastat,DB05018,train,True,21.0,1933,41,7957,0.0109
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",Gaucher disease,16430.0,gaucher,miglustat,DB00419,train,True,25.0,1933,47,7957,0.0129
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",Gaucher disease,16430.0,gaucher,eliglustat,DB09039,train,True,4.0,1933,10,7957,0.0021
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",cystic fibrosis,16250.0,cf,ivacaftor,DB08820,train,True,59.0,1933,78,7957,0.0305
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",cystic fibrosis,16250.0,cf,lumacaftor,DB09280,train,True,56.0,1933,73,7957,0.029
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",cystic fibrosis,16250.0,cf,tezacaftor,DB11712,train,True,58.0,1933,76,7957,0.03
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",cystic fibrosis,16250.0,cf,elexacaftor,DB15444,train,True,53.0,1933,69,7957,0.0274
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",ATTRV122I amyloidosis,6669.0,ttr,tafamidis,DB11644,train,True,6.0,1933,13,7957,0.0031
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",chronic eosinophilic leukemia,3577.0,cel,imatinib,DB00619,train,True,424.0,1933,1200,7957,0.2193
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]","chronic eosinophilic leukemia, not otherwise specified",13744.0,cel,imatinib,DB00619,train,True,418.0,1933,1182,7957,0.2162
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",systemic mastocytosis,4301.0,sm,midostaurin,DB06595,test,False,976.0,1933,6427,7957,0.5049
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",nephrogenic syndrome of inappropriate antidiuresis,437.0,nsiad,tolvaptan,DB06212,train,True,,1933,6491,7957,
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",phenylketonuria,16951.0,pku,sapropterin,DB00360,train,True,759.0,1933,4202,7957,0.3927
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",malignant hyperthermia of anesthesia,5912.0,mh,dantrolene,DB01219,train,True,70.0,1933,87,7957,0.0362
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",exercise-induced malignant hyperthermia,6125.0,mh,dantrolene,DB01219,train,True,157.0,1933,197,7957,0.0812
+sm,"[3478.0, 3479.0, 4301.0, 7351.0, 7352.0, 15301.0]",tyrosinemia,311.0,tyr1,nitisinone,DB00348,train,True,1.0,1933,1,7957,0.0005
+nsiad,"[437.0, 14321.0]",Fabry disease,543.0,fabry,migalastat,DB05018,train,True,18.0,1933,35,7957,0.0093
+nsiad,"[437.0, 14321.0]",Gaucher disease,16430.0,gaucher,miglustat,DB00419,train,True,19.0,1933,44,7957,0.0098
+nsiad,"[437.0, 14321.0]",Gaucher disease,16430.0,gaucher,eliglustat,DB09039,train,True,5.0,1933,17,7957,0.0026
+nsiad,"[437.0, 14321.0]",cystic fibrosis,16250.0,cf,ivacaftor,DB08820,train,True,55.0,1933,79,7957,0.0285
+nsiad,"[437.0, 14321.0]",cystic fibrosis,16250.0,cf,lumacaftor,DB09280,train,True,52.0,1933,76,7957,0.0269
+nsiad,"[437.0, 14321.0]",cystic fibrosis,16250.0,cf,tezacaftor,DB11712,train,True,51.0,1933,73,7957,0.0264
+nsiad,"[437.0, 14321.0]",cystic fibrosis,16250.0,cf,elexacaftor,DB15444,train,True,49.0,1933,70,7957,0.0253
+nsiad,"[437.0, 14321.0]",ATTRV122I amyloidosis,6669.0,ttr,tafamidis,DB11644,train,True,5.0,1933,14,7957,0.0026
+nsiad,"[437.0, 14321.0]",chronic eosinophilic leukemia,3577.0,cel,imatinib,DB00619,train,True,463.0,1933,1334,7957,0.2395
+nsiad,"[437.0, 14321.0]","chronic eosinophilic leukemia, not otherwise specified",13744.0,cel,imatinib,DB00619,train,True,461.0,1933,1327,7957,0.2385
+nsiad,"[437.0, 14321.0]",systemic mastocytosis,4301.0,sm,midostaurin,DB06595,train,True,504.0,1933,1314,7957,0.2607
+nsiad,"[437.0, 14321.0]",nephrogenic syndrome of inappropriate antidiuresis,437.0,nsiad,tolvaptan,DB06212,test,False,,1933,6373,7957,
+nsiad,"[437.0, 14321.0]",phenylketonuria,16951.0,pku,sapropterin,DB00360,valid,False,1091.0,1933,6792,7957,0.5644
+nsiad,"[437.0, 14321.0]",malignant hyperthermia of anesthesia,5912.0,mh,dantrolene,DB01219,train,True,53.0,1933,63,7957,0.0274
+nsiad,"[437.0, 14321.0]",exercise-induced malignant hyperthermia,6125.0,mh,dantrolene,DB01219,train,True,106.0,1933,146,7957,0.0548
+nsiad,"[437.0, 14321.0]",tyrosinemia,311.0,tyr1,nitisinone,DB00348,train,True,1.0,1933,1,7957,0.0005
+pku,"[4948.0, 16951.0]",Fabry disease,543.0,fabry,migalastat,DB05018,train,True,18.0,1933,32,7957,0.0093
+pku,"[4948.0, 16951.0]",Gaucher disease,16430.0,gaucher,miglustat,DB00419,train,True,13.0,1933,25,7957,0.0067
+pku,"[4948.0, 16951.0]",Gaucher disease,16430.0,gaucher,eliglustat,DB09039,train,True,3.0,1933,10,7957,0.0016
+pku,"[4948.0, 16951.0]",cystic fibrosis,16250.0,cf,ivacaftor,DB08820,train,True,47.0,1933,62,7957,0.0243
+pku,"[4948.0, 16951.0]",cystic fibrosis,16250.0,cf,lumacaftor,DB09280,train,True,46.0,1933,61,7957,0.0238
+pku,"[4948.0, 16951.0]",cystic fibrosis,16250.0,cf,tezacaftor,DB11712,train,True,48.0,1933,63,7957,0.0248
+pku,"[4948.0, 16951.0]",cystic fibrosis,16250.0,cf,elexacaftor,DB15444,train,True,42.0,1933,56,7957,0.0217
+pku,"[4948.0, 16951.0]",ATTRV122I amyloidosis,6669.0,ttr,tafamidis,DB11644,train,True,7.0,1933,15,7957,0.0036
+pku,"[4948.0, 16951.0]",chronic eosinophilic leukemia,3577.0,cel,imatinib,DB00619,train,True,488.0,1933,1402,7957,0.2525
+pku,"[4948.0, 16951.0]","chronic eosinophilic leukemia, not otherwise specified",13744.0,cel,imatinib,DB00619,train,True,486.0,1933,1384,7957,0.2514
+pku,"[4948.0, 16951.0]",systemic mastocytosis,4301.0,sm,midostaurin,DB06595,train,True,460.0,1933,1154,7957,0.238
+pku,"[4948.0, 16951.0]",nephrogenic syndrome of inappropriate antidiuresis,437.0,nsiad,tolvaptan,DB06212,train,True,,1933,6389,7957,
+pku,"[4948.0, 16951.0]",phenylketonuria,16951.0,pku,sapropterin,DB00360,test,False,211.0,1933,599,7957,0.1092
+pku,"[4948.0, 16951.0]",malignant hyperthermia of anesthesia,5912.0,mh,dantrolene,DB01219,train,True,85.0,1933,105,7957,0.044
+pku,"[4948.0, 16951.0]",exercise-induced malignant hyperthermia,6125.0,mh,dantrolene,DB01219,train,True,273.0,1933,576,7957,0.1412
+pku,"[4948.0, 16951.0]",tyrosinemia,311.0,tyr1,nitisinone,DB00348,train,True,2.0,1933,2,7957,0.001
+mh,"[5912.0, 6125.0]",Fabry disease,543.0,fabry,migalastat,DB05018,train,True,7.0,1933,13,7957,0.0036
+mh,"[5912.0, 6125.0]",Gaucher disease,16430.0,gaucher,miglustat,DB00419,train,True,15.0,1933,28,7957,0.0078
+mh,"[5912.0, 6125.0]",Gaucher disease,16430.0,gaucher,eliglustat,DB09039,train,True,5.0,1933,11,7957,0.0026
+mh,"[5912.0, 6125.0]",cystic fibrosis,16250.0,cf,ivacaftor,DB08820,train,True,73.0,1933,94,7957,0.0378
+mh,"[5912.0, 6125.0]",cystic fibrosis,16250.0,cf,lumacaftor,DB09280,train,True,68.0,1933,87,7957,0.0352
+mh,"[5912.0, 6125.0]",cystic fibrosis,16250.0,cf,tezacaftor,DB11712,train,True,70.0,1933,91,7957,0.0362
+mh,"[5912.0, 6125.0]",cystic fibrosis,16250.0,cf,elexacaftor,DB15444,train,True,64.0,1933,83,7957,0.0331
+mh,"[5912.0, 6125.0]",ATTRV122I amyloidosis,6669.0,ttr,tafamidis,DB11644,train,True,9.0,1933,17,7957,0.0047
+mh,"[5912.0, 6125.0]",chronic eosinophilic leukemia,3577.0,cel,imatinib,DB00619,train,True,487.0,1933,1407,7957,0.2519
+mh,"[5912.0, 6125.0]","chronic eosinophilic leukemia, not otherwise specified",13744.0,cel,imatinib,DB00619,train,True,485.0,1933,1398,7957,0.2509
+mh,"[5912.0, 6125.0]",systemic mastocytosis,4301.0,sm,midostaurin,DB06595,valid,False,506.0,1933,1160,7957,0.2618
+mh,"[5912.0, 6125.0]",nephrogenic syndrome of inappropriate antidiuresis,437.0,nsiad,tolvaptan,DB06212,train,True,,1933,6328,7957,
+mh,"[5912.0, 6125.0]",phenylketonuria,16951.0,pku,sapropterin,DB00360,train,True,742.0,1933,4025,7957,0.3839
+mh,"[5912.0, 6125.0]",malignant hyperthermia of anesthesia,5912.0,mh,dantrolene,DB01219,test,False,29.0,1933,36,7957,0.015
+mh,"[5912.0, 6125.0]",exercise-induced malignant hyperthermia,6125.0,mh,dantrolene,DB01219,test,False,11.0,1933,14,7957,0.0057
+mh,"[5912.0, 6125.0]",tyrosinemia,311.0,tyr1,nitisinone,DB00348,train,True,2.0,1933,2,7957,0.001
+tyr1,[311.0],Fabry disease,543.0,fabry,migalastat,DB05018,train,True,20.0,1933,36,7957,0.0103
+tyr1,[311.0],Gaucher disease,16430.0,gaucher,miglustat,DB00419,train,True,13.0,1933,25,7957,0.0067
+tyr1,[311.0],Gaucher disease,16430.0,gaucher,eliglustat,DB09039,train,True,3.0,1933,9,7957,0.0016
+tyr1,[311.0],cystic fibrosis,16250.0,cf,ivacaftor,DB08820,train,True,67.0,1933,91,7957,0.0347
+tyr1,[311.0],cystic fibrosis,16250.0,cf,lumacaftor,DB09280,train,True,63.0,1933,83,7957,0.0326
+tyr1,[311.0],cystic fibrosis,16250.0,cf,tezacaftor,DB11712,train,True,66.0,1933,89,7957,0.0341
+tyr1,[311.0],cystic fibrosis,16250.0,cf,elexacaftor,DB15444,train,True,60.0,1933,77,7957,0.031
+tyr1,[311.0],ATTRV122I amyloidosis,6669.0,ttr,tafamidis,DB11644,train,True,7.0,1933,15,7957,0.0036
+tyr1,[311.0],chronic eosinophilic leukemia,3577.0,cel,imatinib,DB00619,train,True,470.0,1933,1358,7957,0.2431
+tyr1,[311.0],"chronic eosinophilic leukemia, not otherwise specified",13744.0,cel,imatinib,DB00619,train,True,467.0,1933,1350,7957,0.2416
+tyr1,[311.0],systemic mastocytosis,4301.0,sm,midostaurin,DB06595,train,True,410.0,1933,980,7957,0.2121
+tyr1,[311.0],nephrogenic syndrome of inappropriate antidiuresis,437.0,nsiad,tolvaptan,DB06212,train,True,,1933,6555,7957,
+tyr1,[311.0],phenylketonuria,16951.0,pku,sapropterin,DB00360,train,True,729.0,1933,3889,7957,0.3771
+tyr1,[311.0],malignant hyperthermia of anesthesia,5912.0,mh,dantrolene,DB01219,train,True,61.0,1933,74,7957,0.0316
+tyr1,[311.0],exercise-induced malignant hyperthermia,6125.0,mh,dantrolene,DB01219,train,True,179.0,1933,265,7957,0.0926
+tyr1,[311.0],tyrosinemia,311.0,tyr1,nitisinone,DB00348,test,False,566.0,1933,3224,7957,0.2928
