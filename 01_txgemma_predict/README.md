@@ -48,8 +48,13 @@ Most figures in this file are superseded, and the arc below records why:
   answers changes. That is larger than most differences being measured, and is why the
   frozen shared list exists.
 
-try16 is the only set of numbers directly comparable with the TxGNN arm. try17's ceiling
-tests are still queued.
+- **try17 (complete 28-11) found that 3 seeds cannot measure anything here.** Within-arm
+  seed spreads reach 35–55 percentile points — as large as the differences being
+  reported. No blind-vs-unblind difference is significant on any of the six targets.
+  Read every single-seed percentile in this file, try16's included, as a draw from a wide
+  distribution rather than a measurement, and prefer `abs_label_error` where it exists.
+
+try16 is the only set of numbers directly comparable with the TxGNN arm.
 
 ## Attempt log — all 17 tries
 
@@ -537,7 +542,7 @@ disguise (imatinib mesylate, both nitisinone enol tautomers, staurosporine twice
 on mastocytosis the negatives are genuinely more potent than midostaurin -- so a correct
 model must fail that test. The pool rank is the number that means something.
 
-#### try17 (unblinded ceiling) -- queued, but two guard fixes are already worth recording
+#### try17 (unblinded ceiling) -- complete 28-11-2026
 
 Injecting the reference with its own measured label is not sufficient to unblind it.
 Two mechanisms would have silently re-blinded it: the scaffold holdout **deletes** the
@@ -547,13 +552,46 @@ seed-runs. **Without both fixes "unblinded" would have been false on half the ta
 The script now exits 6 rather than reporting an unblinded number if the reference is not
 in the training pool.
 
-The CPU arms are in. Finding 1: unblinding does **not** let a 5-NN ace the task -- k=5
-averaging dilutes the exact match, and the rank is set by the other 1,932 drugs' scores,
-not the reference's. Finding 2: Morgan-2 is stereo-blind, so migalastat's four nearest
-actives sit at similarity **exactly 1.000** with labels 925/754/993 against its own 196.
-That is the definitive explanation of why fabry was never solvable by a fingerprint
-method -- a representation failure, not a data failure -- and why fabry's kNN baseline
-is inadmissible rather than merely bad.
+Finding 1: unblinding does **not** let a 5-NN ace the task -- k=5 averaging dilutes the
+exact match, and the rank is set by the other 1,932 drugs' scores, not the reference's.
+Finding 2: Morgan-2 is stereo-blind, so migalastat's four nearest actives sit at
+similarity **exactly 1.000** with labels 925/754/993 against its own 196 -- which is why
+fabry's kNN baseline is inadmissible rather than merely bad.
+
+All 18 GPU tasks then completed on the standing `gpuA40x4` partition overnight 27→28-11.
+Four more findings, in rough order of how much they change the project:
+
+**Finding 4 -- three seeds cannot measure this.** Paired by seed, no blind→unblind
+difference is significant on any of the six targets (n=3; largest |t| = 3.37 on attr
+against 4.30 required). Within-arm spreads: cf 43.8 points blind, mastocytosis 55.3
+unblind, tyrosinemia 52.3 blind. The spread is the size of the effect. Resolving a
+20-point shift against sd ≈ 30 needs ~20 seeds per arm, not 3. **This is the main
+deliverable of try17 and it applies retroactively to try16.**
+
+**Finding 5 -- `abs_label_error` is the metric that survives.** It dodges both the
+potency confound and most of the seed noise. Unblinded (the model was shown the exact
+label): cf ±42, cel ±95, attr ±124, mastocytosis ±129, tyrosinemia ±140, **fabry ±384**.
+
+**Finding 6 -- fabry is a learning failure, not a representation failure.** Finding 2's
+inference does *not* transfer from the fingerprint to the language model. 220 of 445
+fabry training records carry an `@` stereo descriptor and the reference is
+`OC[C@H]1NC[C@H](O)[C@@H](O)[C@H]1O` -- TxGemma *can* see the stereochemistry. Shown
+migalastat at 196 alongside its three diastereomers at 754/925/993, it still predicts
+580 ± 38, regressing to the degeneracy class rather than reproducing the label it was
+handed. A stereo-blind fingerprint is unfixable by training; a model that has the tokens
+and doesn't learn them is a data-volume and loss-design problem.
+
+**Finding 7 -- the failure predictor is reference degeneracy, not corpus degeneracy.**
+gaucher's corpus is 29.6% stereochemically degenerate and gaucher is the project's
+success, because ambroxol has no stereo twins. fabry's is 48.3% *and* migalastat has
+three twins. Asking only "does the reference have stereo twins in training?" selects
+exactly fabry and nsiad -- the same two the ≥0.95 leak flag caught, derived
+independently. Script: `try17_.../reference_stereo_twins.py`.
+
+**Consequence for the ceiling question.** Even handed the answer, neither the model nor
+the 5-NN ranks any reference near the top. The limit is the task framing -- one drug
+against 1,933 whose scores all come from the same noisy model -- not the training data.
+That is direct evidence for the top-K reframing in section 2's open questions.
 
 ### Caveats on earlier numbers
 - Gaucher's analog real labels are 791/**679**/839, not the 791/791/839 quoted in places
@@ -562,7 +600,11 @@ is inadmissible rather than merely bad.
   1,427, so CF's compound count is slightly soft.
 - The recorded Fabry root cause ("only 89 real training compounds") is **wrong** — see
   section 7. The diastereomer collapse exists in the base model with zero training
-  compounds involved, and try07 showed Gaucher passes at 493.
+  compounds involved, and try07 showed Gaucher passes at 493. **try17 replaced it with a
+  measured mechanism** (Finding 7 in section 13): migalastat sits in a stereochemical
+  degeneracy class with three diastereomers labelled 754/925/993 against its own 196,
+  and the model regresses to the class even when handed migalastat's own label. Volume
+  and degeneracy are separable, and Gaucher has both more data *and* a clean reference.
 - `beat_easy` is computed, printed, saved and never used in the original script's verdict —
   which is how Gaucher printed "trust this target adapter for broader DrugBank-wide
   screening" while scoring worse than metformin. try09 sidesteps this by reporting
