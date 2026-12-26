@@ -1,0 +1,24 @@
+#!/bin/bash
+#SBATCH -A bisa-delta-gpu
+#SBATCH -p gpuA100x4
+#SBATCH --gpus=1 -n 1 -c 16 --mem=128g -t 04:00:00
+#SBATCH -J router_t03_probe
+#SBATCH -o /work/hdd/bisa/sshah21/results/router/%x_%j.out
+set -eo pipefail
+# 6 targets x (1933 pool + 40 probes + 1 reference) = ~11.8k generations.
+#
+# BATCHED (BATCH_SIZE=16, left padding). Unbatched this was ~0.4-0.65 s/molecule
+# (01/try16's measured rate), i.e. ~2-2.5 h. Batching should bring it well under an
+# hour; 4 h is kept as margin because the per-molecule rate under batching has not
+# been measured on this hardware yet and prompt lengths vary (PDGFRA ~780 tokens).
+# The job prints its own s/molecule per target -- use that to cost the labelling run.
+#
+# The run self-gates: verify_batching() compares batched against the unbatched
+# reference implementation on 24 molecules of the longest-prompt target and exits 4
+# on any mismatch, before any real scoring happens.
+export HF_HOME=/work/hdd/bisa/sshah21/hf_cache
+mkdir -p /work/hdd/bisa/sshah21/results/router
+cd /projects/bisa/sshah21/library/08_router/try03_17-12-2026_zeroshot-probe
+# NOT -I here: the script imports its own snapshotted pool_common from this directory.
+/work/hdd/bisa/sshah21/envs/txgemma/bin/python -u zeroshot_probe.py 2>&1 \
+  | tee zeroshot_probe.out

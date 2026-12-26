@@ -1,0 +1,9 @@
+#!/bin/bash
+#SBATCH -A bisa-delta-cpu
+#SBATCH -p cpu
+#SBATCH -n 1 -c 4 --mem=32g -t 00:30:00
+#SBATCH -J router_t03_pre
+#SBATCH -o /work/hdd/bisa/sshah21/results/router/%x_%j.out
+set -eo pipefail
+cd /projects/bisa/sshah21/library/08_router/try03_17-12-2026_zeroshot-probe
+/work/hdd/bisa/sshah21/envs/txgemma/bin/python -u precheck.py

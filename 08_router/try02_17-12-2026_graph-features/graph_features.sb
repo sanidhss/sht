@@ -1,0 +1,12 @@
+#!/bin/bash
+#SBATCH -A bisa-delta-cpu
+#SBATCH -p cpu
+#SBATCH -n 1 -c 8 --mem=96g -t 02:00:00
+#SBATCH -J router_t02_feat
+#SBATCH -o /work/hdd/bisa/sshah21/results/router/%x_%j.out
+set -eo pipefail
+mkdir -p /work/hdd/bisa/sshah21/results/router
+cd /projects/bisa/sshah21/library/08_router/try02_17-12-2026_graph-features
+# -I: kg.csv and the json inputs are data; the cwd must not be importable.
+/work/hdd/bisa/sshah21/envs/txgemma/bin/python -I -u graph_features.py 2>&1 \
+  | tee graph_features.out

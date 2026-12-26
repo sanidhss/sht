@@ -1,0 +1,12 @@
+#!/bin/bash
+#SBATCH -A bisa-delta-cpu
+#SBATCH -p cpu
+#SBATCH -n 1 -c 8 --mem=64g -t 01:00:00
+#SBATCH -J router_t01_set
+#SBATCH -o /work/hdd/bisa/sshah21/results/router/%x_%j.out
+set -eo pipefail
+mkdir -p /work/hdd/bisa/sshah21/results/router
+cd /projects/bisa/sshah21/library/08_router/try01_17-12-2026_freeze-disease-set
+# -I: kg.csv and pool_v1.json are data, and the cwd must not be importable.
+/work/hdd/bisa/sshah21/envs/txgemma/bin/python -I -u build_disease_set.py 2>&1 \
+  | tee build_disease_set.out

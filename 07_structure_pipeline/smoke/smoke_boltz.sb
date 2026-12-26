@@ -34,8 +34,41 @@ properties:
       binder: B
 YAML
 
+# --no_kernels is REQUIRED in this env, not a tuning choice.
+#
+# Boltz-2's default path (use_kernels=True) calls
+#   boltz/model/layers/triangular_mult.py:22
+#   boltz/model/layers/triangular_attention/primitives.py:201
+# both of which do `from cuequivariance_torch.primitives.triangle import ...`.
+# That package is not installed here, so the default path dies with
+# `ModuleNotFoundError: No module named 'cuequivariance_torch'` -- which is
+# exactly how job 24502364 failed on 24-11-2026, ~20 s into the first batch.
+#
+# Why not just install it: the pure-python `cuequivariance-torch` wheel resolves
+# cleanly (0.14.0, no torch change), but the actual CUDA kernels live in
+# `cuequivariance-ops-torch`, which is NOT on PyPI -- it ships from NVIDIA's own
+# index and its wheels are built per torch ABI. This env is torch 2.15.0+cu132,
+# which is newer than anything those wheels target. Installing it is a real risk
+# to a working 6.3 G env, for a speedup that has never been measured here.
+#
+# Disabling is safe and complete: `use_kernels` is the only switch on that path.
+# pairformer.py gates on `use_cuequiv_mul or use_kernels` / `use_cuequiv_attn or
+# use_kernels`, and both `use_cuequiv_*` flags default to False and are never set
+# True anywhere in the installed package (grepped). So --no_kernels takes the
+# pure-torch implementation everywhere. It changes speed and memory, not results.
+#
+# Revisit only if Stage 0e timings show the kernel speedup is worth the risk.
+echo "--- boltz predict (no_kernels) ---"
+T0=$SECONDS
 boltz predict "$WORK/smoke.yaml" --out_dir "$WORK/out" \
-  --cache "$BOLTZ_CACHE" --override --diffusion_samples 1
+  --cache "$BOLTZ_CACHE" --override --diffusion_samples 1 --no_kernels
+echo "--- boltz predict wall seconds: $((SECONDS - T0)) ---"
 
 echo "--- outputs ---"
 find "$WORK/out" -type f | head -20
+
+echo "--- affinity prediction ---"
+find "$WORK/out" -name 'affinity*.json' -exec sh -c 'echo "== $1"; cat "$1"' _ {} \;
+
+echo "--- confidence ---"
+find "$WORK/out" -name 'confidence*.json' -exec sh -c 'echo "== $1"; cat "$1"' _ {} \;

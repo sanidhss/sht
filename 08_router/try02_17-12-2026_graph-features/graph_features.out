@@ -1,0 +1,28 @@
+disease_set verified: 364 diseases, 98 families, sha256 5d511cd172afa93b2dd72d53e0399a2e221e2054a145a9dbb8ff9fe2e3911b15
+scanning /work/hdd/bisa/sshah21/primekg/kg.csv ...
+  ...2,000,000 rows
+  ...4,000,000 rows
+  ...6,000,000 rows
+  ...8,000,000 rows
+profiles: 17,070 diseases; indication-bearing: 1,363
+key pool (non-evaluation, indication-bearing, profiled): 994
+  scored 50/364
+  scored 100/364
+  scored 150/364
+  scored 200/364
+  scored 250/364
+  scored 300/364
+  scored 350/364
+
+--- surrogate validation (AUC vs proto_hit) ---
+  best_cos                     hit=   0.2879  miss=   0.2172  AUC=0.689
+  proto_cos_mean               hit=   0.2219  miss=   0.1733  AUC=0.682
+  proto_n_pool_drugs           hit=  18.4023  miss=  12.2347  AUC=0.670
+  proto_gene_jaccard_max       hit=   0.2242  miss=   0.1016  AUC=0.670
+  proto_drug_density           hit=   6.1340  miss=   4.0836  AUC=0.669
+  n_phenotypes                 hit=   7.1264  miss=  15.6679  AUC=0.375
+  disease_degree               hit=  44.1839  miss=  58.0253  AUC=0.446
+  n_genes                      hit=  12.0690  miss=   9.9928  AUC=0.527
+
+proto_hit True: 87/364
+wrote /work/hdd/bisa/sshah21/results/router/features/{graph_features_v1.json,graph_features_v1.csv,FEATURE_REPORT.md}

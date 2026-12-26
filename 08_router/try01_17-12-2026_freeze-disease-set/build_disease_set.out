@@ -1,0 +1,13 @@
+pool verified: 1933 records, sha256 9d89c3ce758b7ec7c8bea2866f6448a9ea71b372f0f3c3f92c8c6b690653e308
+scanning /work/hdd/bisa/sshah21/primekg/kg.csv ...
+  ...2,000,000 rows
+  ...4,000,000 rows
+  ...6,000,000 rows
+  ...8,000,000 rows
+diseases touched: 17,080
+  family links: L1 disease_disease=91, L2 shared-drug=168, L3 gene-jaccard>=0.5=7
+leak check: 0 answer drugs span >1 family (must be 0)
+
+kept 364 diseases (158 single-drug) in 98 families
+sha256 5d511cd172afa93b2dd72d53e0399a2e221e2054a145a9dbb8ff9fe2e3911b15
+wrote /work/hdd/bisa/sshah21/results/router/disease_set/{disease_set_v1.json,disease_set_v1.sha256,SET_REPORT.md,excluded.csv}
