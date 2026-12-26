@@ -1,0 +1,67 @@
+#!/bin/bash
+#SBATCH -J gate_af3
+#SBATCH -A bisa-delta-gpu
+#SBATCH -p gpuA100x4
+#SBATCH --gpus=1 -n 1 -c 16 --mem=128g -t 16:00:00
+#SBATCH -o /work/hdd/bisa/sshah21/results/structure/%x_%j.out
+#
+# Part 2 recapitulation gate, AF3 half. Three systems, run sequentially in ONE job.
+#
+# Why one job per method and not one per system: this IS one experiment per method, so
+# it belongs in one trial folder. It also avoids three finalize_trial.sh git pushes
+# racing each other, and limits a known wrinkle in _lib/new_trial.sh -- it derives tryNN
+# by listing existing try* folders, so jobs that start in the same instant all compute
+# the same N. That is not destructive (the folder name also carries the description, so
+# the dirs stay distinct) but it does duplicate try numbers. The AF3 and Boltz-2 jobs
+# here may both land as try01; renumber afterwards if so.
+#
+# Real MSAs: the AF3 data pipeline searches the module's own databases. No `msa: empty`
+# equivalent is set anywhere, so this is a full-MSA run as the Part 2 plan requires.
+#
+# NOT restartable in place -- if this dies, read the log before resubmitting, and
+# remember the plan's rule: shorten an AGED job with `scontrol update`, never resubmit.
+set -uo pipefail   # not -e: one system failing must not kill the other two
+
+LIB=/projects/bisa/sshah21/library
+GATE=$LIB/07_structure_pipeline/gate
+OUTROOT=/work/hdd/bisa/sshah21/results/structure/gate/af3
+
+TRIAL_DIR=$("$LIB"/_lib/new_trial.sh 07_structure_pipeline "af3-recapitulation-gate" \
+    "$GATE/run_gate_af3.sb" "$GATE/make_gate_inputs.py" \
+    "$GATE/inputs/gla_dgj_af3.json" "$GATE/inputs/gla_noj_af3.json" \
+    "$GATE/inputs/gba1_ifm_af3.json" "$GATE/inputs/manifest.json")
+echo "Trial: $TRIAL_DIR"
+
+# These three let JAX spill past the A100's 40 GB into host RAM. The smoke test was
+# 128 residues; GLA here is a 796-token system, which is the range where AF3 inference
+# OOMs on a 40 GB card. DeepMind documents exactly this unified-memory path for large
+# inputs on smaller GPUs. APPTAINERENV_* is used because that prefix is the guaranteed
+# way to get a variable through `apptainer run` into the container.
+export APPTAINERENV_XLA_PYTHON_CLIENT_PREALLOCATE=false
+export APPTAINERENV_TF_FORCE_UNIFIED_MEMORY=true
+export APPTAINERENV_XLA_CLIENT_MEM_FRACTION=3.2
+
+mkdir -p "$OUTROOT"
+declare -A STATUS
+for sys in gla_dgj gla_noj gba1_ifm; do
+  echo
+  echo "================ AF3: $sys ================"
+  T0=$SECONDS
+  # Run the SNAPSHOT copy of the input, not the original -- same reason the trial
+  # pattern runs the snapshotted script: this is the exact input that ran.
+  bash "$LIB/07_structure_pipeline/setup/run_af3.sb" \
+       "$TRIAL_DIR/${sys}_af3.json" "$OUTROOT/$sys"
+  rc=$?
+  STATUS[$sys]="rc=$rc wall=$((SECONDS - T0))s"
+  echo "---- $sys finished: ${STATUS[$sys]} ----"
+done
+
+echo
+echo "================ GATE SUMMARY ================"
+for sys in gla_dgj gla_noj gba1_ifm; do
+  echo "  $sys  ${STATUS[$sys]}"
+  find "$OUTROOT/$sys" -type f \( -name '*confidence*' -o -name '*summary*' -o -name '*.cif*' \) \
+    2>/dev/null | sed 's/^/      /' | head -8
+done
+
+"$LIB"/_lib/finalize_trial.sh "$TRIAL_DIR" "${SLURM_JOB_ID:-}"

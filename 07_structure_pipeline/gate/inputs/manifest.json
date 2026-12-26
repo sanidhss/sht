@@ -1,0 +1,41 @@
+[
+  {
+    "key": "gla_dgj",
+    "pdb": "3S5Y",
+    "resolution_A": 2.105,
+    "ligand_ccd": "DGJ",
+    "ligand": "migalastat (1-deoxygalactonojirimycin)",
+    "ligand_inchikey": "LXBIFEVIBLOUGU-DPYQTVNSSA-N",
+    "role": "Fabry reference -- the migalastat fingerprint the stereochemistry test needs",
+    "protein_chains": 2,
+    "protein_len": 398,
+    "total_residues": 796,
+    "ligand_copies": 2
+  },
+  {
+    "key": "gla_noj",
+    "pdb": "3GXT",
+    "resolution_A": 2.7,
+    "ligand_ccd": "NOJ",
+    "ligand": "1-deoxynojirimycin (C4 epimer of migalastat)",
+    "ligand_inchikey": "LXBIFEVIBLOUGU-JGWLITMVSA-N",
+    "role": "controlled stereochemical pair with 3S5Y -- identical construct, epimeric ligand",
+    "protein_chains": 2,
+    "protein_len": 398,
+    "total_residues": 796,
+    "ligand_copies": 2
+  },
+  {
+    "key": "gba1_ifm",
+    "pdb": "3GXF",
+    "resolution_A": 2.4,
+    "ligand_ccd": "IFM",
+    "ligand": "isofagomine",
+    "ligand_inchikey": "QPYJXFZUIJOGNX-HSUXUTPPSA-N",
+    "role": "Gaucher reference -- required by the AF3 gate",
+    "protein_chains": 1,
+    "protein_len": 497,
+    "total_residues": 497,
+    "ligand_copies": 1
+  }
+]

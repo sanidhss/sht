@@ -10,8 +10,15 @@ physical sense, and how strongly do the two hold together?
 The chain: predict the structure, check the prediction is good enough to use, prepare the
 drug molecule, then measure the contact between the two.
 
-**Nothing has been run yet.** This folder only proves each tool installs and starts on
-this machine. The jobs that would produce a result are still queued.
+**The recapitulation gate is queued** (25-12-2026: AF3 `25667657`, Boltz-2 `25667660`)
+— see `gate/README.md`. Until it returns, this folder only proves each tool installs and
+runs on this machine.
+
+> ⚠ **`3GXT` is not a migalastat complex.** Its deposited coordinates are
+> 1-deoxynojirimycin — the C4 epimer — despite the entry title. The real GLA+migalastat
+> co-crystal is **`3S5Y`** (2.10 Å). This corrects `PART2_INSTRUCTIONS.md`; the full
+> evidence is in `gate/README.md`. 3GXT is kept as a controlled stereochemical pair,
+> since its construct is byte-identical to 3S5Y's.
 
 ## The pipeline
 

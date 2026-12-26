@@ -1,0 +1,82 @@
+#!/bin/bash
+#SBATCH -J gate_boltz
+#SBATCH -A bisa-delta-gpu
+#SBATCH -p gpuA100x4
+#SBATCH --gpus=1 -n 1 -c 16 --mem=64g -t 08:00:00
+#SBATCH -o /work/hdd/bisa/sshah21/results/structure/%x_%j.out
+#
+# Part 2 recapitulation gate, Boltz-2 half. Same three systems, same one-job-per-method
+# reasoning as run_gate_af3.sb (see its header).
+#
+# --no_kernels is REQUIRED, not a tuning choice: cuequivariance_torch is not in this
+# env and the default path imports it unconditionally. That is exactly how job 24502364
+# died on 24-11-2026. See 07_structure_pipeline/README.md.
+#
+# --use_msa_server replaces the smoke test's `msa: empty`, per the Part 2 plan. It calls
+# the ColabFold MMseqs2 server over HTTPS; compute nodes do have outbound HTTPS
+# (verified 13-11-2026, job 23850441). That makes this job depend on an EXTERNAL
+# service -- if it fails, check for a network/server error before suspecting Boltz.
+set -uo pipefail   # not -e: one system failing must not kill the other two
+
+LIB=/projects/bisa/sshah21/library
+GATE=$LIB/07_structure_pipeline/gate
+OUTROOT=/work/hdd/bisa/sshah21/results/structure/gate/boltz
+
+source /sw/rh9.4/python/miniforge3/etc/profile.d/conda.sh
+conda activate /work/hdd/bisa/sshah21/envs/boltz2
+export BOLTZ_CACHE=/work/hdd/bisa/sshah21/boltz_cache
+
+python -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+
+TRIAL_DIR=$("$LIB"/_lib/new_trial.sh 07_structure_pipeline "boltz2-recapitulation-gate" \
+    "$GATE/run_gate_boltz.sb" "$GATE/make_gate_inputs.py" \
+    "$GATE/inputs/gla_dgj_boltz.yaml" "$GATE/inputs/gla_noj_boltz.yaml" \
+    "$GATE/inputs/gba1_ifm_boltz.yaml" "$GATE/inputs/manifest.json")
+echo "Trial: $TRIAL_DIR"
+
+mkdir -p "$OUTROOT"
+declare -A STATUS
+for sys in gla_dgj gla_noj gba1_ifm; do
+  echo
+  echo "================ Boltz-2: $sys ================"
+  T0=$SECONDS
+  boltz predict "$TRIAL_DIR/${sys}_boltz.yaml" \
+    --out_dir "$OUTROOT/$sys" \
+    --cache "$BOLTZ_CACHE" \
+    --use_msa_server \
+    --override \
+    --diffusion_samples 5 \
+    --no_kernels
+  rc=$?
+  # GLA is a ~800-token system and these are 40 GB A100s, with the pure-torch path
+  # using more memory than the cuEquivariance kernels would. If that OOMs, one sample
+  # is still a usable gate result -- far better than losing the slot and re-queueing
+  # behind 23k jobs. Retry is deliberately ONE shot, not a loop.
+  if [ $rc -ne 0 ]; then
+    echo "---- $sys failed (rc=$rc); retrying once with --diffusion_samples 1 ----"
+    T1=$SECONDS
+    boltz predict "$TRIAL_DIR/${sys}_boltz.yaml" \
+      --out_dir "$OUTROOT/$sys" \
+      --cache "$BOLTZ_CACHE" \
+      --use_msa_server \
+      --override \
+      --diffusion_samples 1 \
+      --no_kernels
+    rc2=$?
+    STATUS[$sys]="rc=$rc then retry(1 sample) rc=$rc2 wall=$((SECONDS - T0))s"
+    echo "---- $sys retry finished: rc=$rc2 in $((SECONDS - T1))s ----"
+  else
+    STATUS[$sys]="rc=$rc wall=$((SECONDS - T0))s"
+  fi
+  echo "---- $sys finished: ${STATUS[$sys]} ----"
+done
+
+echo
+echo "================ GATE SUMMARY ================"
+for sys in gla_dgj gla_noj gba1_ifm; do
+  echo "  $sys  ${STATUS[$sys]}"
+  find "$OUTROOT/$sys" -name 'confidence*.json' 2>/dev/null \
+    -exec sh -c 'echo "      == $1"; sed "s/^/      /" "$1"' _ {} \;
+done
+
+"$LIB"/_lib/finalize_trial.sh "$TRIAL_DIR" "${SLURM_JOB_ID:-}"
